@@ -17,6 +17,7 @@ import re
 import shutil
 import subprocess
 import sys
+import threading
 from pathlib import Path
 
 import pytest
@@ -260,11 +261,11 @@ def test_values_within_the_bounds_reach_schema_validation() -> None:
 
 @pytest.mark.parametrize(
     ("max_bytes", "max_depth"),
-    [(0, 1), (MAX_REPORT_BYTES + 1, 1), (1, 0), (1, MAX_REPORT_DEPTH + 1)],
-    ids=["no-bytes", "more-bytes", "no-depth", "more-depth"],
+    [(0, 1), (MAX_REPORT_BYTES + 1, 1), (1, 0), (1, MAX_REPORT_DEPTH + 1), (True, 1), (1, True)],
+    ids=["no-bytes", "more-bytes", "no-depth", "more-depth", "boolean-bytes", "boolean-depth"],
 )
 def test_the_bounds_may_only_be_tightened(max_bytes: int, max_depth: int) -> None:
-    """A bound that is not positive or that loosens the default is a programming error.
+    """A boolean bound, or one that is not positive or loosens the default, is a programming error.
 
     Parameters
     ----------
@@ -404,6 +405,48 @@ def test_the_command_line_reports_an_invalid_report(tmp_path: Path) -> None:
     assert outcome["valid"] is False
     assert outcome["issues"] == [
         {"keyword": "required", "message": 'lacks "schema_id"', "pointer": ""}
+    ]
+
+
+def test_the_command_line_stops_reading_one_byte_beyond_the_bound(tmp_path: Path) -> None:
+    """The command line reads at most one byte beyond the bound and does not wait for the end.
+
+    A writer sends one byte more than the bound through a named pipe and keeps it open; a reader
+    that waits for the end of the stream would block until the writer is released.
+
+    Parameters
+    ----------
+    tmp_path : Path
+        Holds the named pipe.
+    """
+    pipe = tmp_path / "report.json"
+    os.mkfifo(pipe)
+    release = threading.Event()
+
+    def write_and_hold() -> None:
+        """Write one byte beyond the bound, then hold the pipe open until released."""
+        with pipe.open("wb") as stream:
+            stream.write(b" " * (MAX_REPORT_BYTES + 1))
+            stream.flush()
+            release.wait(60)
+
+    writer = threading.Thread(target=write_and_hold)
+    writer.start()
+    out = io.StringIO()
+    statuses: list[int] = []
+    reader = threading.Thread(
+        target=lambda: statuses.append(main([REPORT_SCHEMA_ID, str(pipe)], stdout=out))
+    )
+    reader.start()
+    reader.join(30)
+    stopped_reading = not reader.is_alive()
+    release.set()
+    reader.join()
+    writer.join()
+    assert stopped_reading
+    assert statuses == [EXIT_INVALID]
+    assert json.loads(out.getvalue())["issues"] == [
+        {"keyword": "limit", "message": f"more than {MAX_REPORT_BYTES} bytes", "pointer": ""}
     ]
 
 
