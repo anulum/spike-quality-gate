@@ -184,3 +184,17 @@ Run a single named check as its own scoped operation with .venv/bin/python tools
 ::: workflow_rules
 
 ::: workflow_yaml
+
+## Report wire schema
+
+The repository hosts the `event_data_quality.report.v1` wire schema under `schemas/`, together with a pinned copy of the EVIDENCE-MANIFEST-TOOLKIT manifest schema that the report's claims refer to (`schemas/vendor/`). Both files are checked against their SHA-256 pins before use, and every reference resolves offline. A report file is checked with:
+
+    .venv/bin/python tools/report_schema.py event_data_quality.report.v1 report.json
+
+It prints exactly one canonical JSON object (sorted members, no insignificant space, ASCII) and exits 0 when the report is structurally admissible, 1 with the located issues when it is not, 2 on a usage error and 3 when a pinned schema is missing or altered. There is no help option, so nothing else is printed.
+
+Each issue has an RFC 6901 pointer into the report, a keyword and an authored message; no parser or library text and no text from the report reaches a message. Input that is not strict, bounded JSON is one issue at the root, with the keyword `json` (not UTF-8, not exactly one JSON value, a repeated member name, NaN or Infinity, a lone surrogate) or `limit` (more than 4 MiB, nesting deeper than 64, an integer outside the IEEE 754 safe range, a number outside the binary64 range). A schema failure names its keyword and its location in the pinned schema, and a missing required member is named from the schema. A caller of `validate_report` may tighten the byte and depth bounds but never loosen them, and no input makes it raise.
+
+The schemas and the validator live at the repository root (`schemas/`, `tools/`) because this repository has no installable package; a repository with a package keeps its schemas inside the package instead.
+
+Structural admission is not acceptance: the quality checks, policy and claims still need the domain implementation, which does not exist yet.

@@ -120,6 +120,14 @@ PUBLIC_PATHS = REQUIRED_PATHS | frozenset(
         "tools/workflow_yaml.py",
         "workflow-provenance.json",
         "workflow-provenance.json.license",
+        "schemas/event_data_quality.report.v1.schema.json",
+        "schemas/event_data_quality.report.v1.schema.json.license",
+        "schemas/vendor/evidence_manifest_toolkit.manifest.v1.schema.json",
+        "schemas/vendor/evidence_manifest_toolkit.manifest.v1.schema.json.license",
+        "tests/test_report_schema.py",
+        "tools/report_schema.py",
+        "tests/fixtures/event_data_quality.report.v1.shape_cases.json",
+        "tests/fixtures/event_data_quality.report.v1.shape_cases.json.license",
     )
 )
 
