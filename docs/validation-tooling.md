@@ -187,7 +187,7 @@ Run a single named check as its own scoped operation with .venv/bin/python tools
 
 ## Report wire schema
 
-The repository hosts the `event_data_quality.report.v1` wire schema under `schemas/`, together with a pinned copy of the EVIDENCE-MANIFEST-TOOLKIT manifest schema that the report's claims refer to (`schemas/vendor/`). Both files are checked against their SHA-256 pins before use, and every reference resolves offline. A report file is checked with:
+The repository hosts the `event_data_quality.report.v1` wire schema under `schemas/`, identified as `urn:gotm:schema:event_data_quality.report.v1` (its reviewed design differs only in the draft prefix `urn:gotm:design:` of that identifier and of its reference to the manifest), together with a pinned copy of the EVIDENCE-MANIFEST-TOOLKIT manifest schema that the report's claims refer to (`schemas/vendor/`). Both files are checked against their SHA-256 pins before use, and every reference resolves offline. A report file is checked with:
 
     .venv/bin/python tools/report_schema.py event_data_quality.report.v1 report.json
 

@@ -10,8 +10,8 @@
 The schema refers to one external resource, the claims part of the EVIDENCE-MANIFEST-TOOLKIT
 manifest schema. This repository's Python range cannot install that package, so it carries one
 copy of the manifest schema, taken from the toolkit's main ``079b476``. Both files are pinned by
-SHA-256 and checked before use. The report schema names the manifest by its design identifier,
-``urn:gotm:design:evidence_manifest_toolkit.manifest.v1``; the registry binds exactly that
+SHA-256 and checked before use. The report schema names the manifest by that schema's own
+``$id``, ``urn:gotm:schema:evidence_manifest_toolkit.manifest.v1``; the registry binds exactly that
 identifier to the pinned copy and holds nothing else, so every reference resolves offline and an
 unknown one is refused, never fetched.
 
@@ -41,8 +41,8 @@ from referencing import Registry
 from referencing.jsonschema import DRAFT202012, Schema
 
 REPORT_SCHEMA_ID: Final = "event_data_quality.report.v1"
-REPORT_SCHEMA_SHA256: Final = "37611295d642ed1ade536366501769fa785b34d402a9fc66a3e95d9f0150efcf"
-MANIFEST_SCHEMA_URI: Final = "urn:gotm:design:evidence_manifest_toolkit.manifest.v1"
+REPORT_SCHEMA_SHA256: Final = "98ad9540d0997eb0a38ea5b27a67d5310990d361e1a4c94c3f97862b19cf10ca"
+MANIFEST_SCHEMA_URI: Final = "urn:gotm:schema:evidence_manifest_toolkit.manifest.v1"
 MANIFEST_SCHEMA_SHA256: Final = "06028ae6f76b8be9ef313827ed384bb9412e75b04fb33365d572c7e784282f9d"
 ROOT: Final = Path(__file__).resolve().parents[1]
 REPORT_SCHEMA_RELATIVE: Final = Path("schemas") / f"{REPORT_SCHEMA_ID}.schema.json"
