@@ -13,10 +13,10 @@ bandit==1.9.4
 coverage==7.16.2
 cyclonedx-bom==7.5.0
 jsonschema==4.26.0
-markdown==3.11
+markdown==3.11.3
 mkdocs==1.6.1
-mkdocs-material==9.7.7
-mkdocstrings-python==2.0.9
+mkdocs-material==9.8.1
+mkdocstrings-python==2.0.11
 mypy==1.20.2
 packaging==26.3
 pip-audit==2.10.1
@@ -26,10 +26,10 @@ pytest-cov==7.1.0
 PyYAML==6.0.3
 referencing==0.37.0
 reuse==6.2.0
-ruff==0.16.10
+ruff==0.17.6
 types-jsonschema==4.26.0.20260518
 types-Markdown==3.10.2.20260712
-types-PyYAML==6.0.12.20260906
+types-PyYAML==6.0.12.20261113
 uv==0.13.4
 zizmor==1.30.1
 
