@@ -25,4 +25,5 @@ Repository foundation and validation tooling are being prepared. There is no rel
 
 ### Changed
 
+- The archive metadata titles the record "SC NEUROMORPHIC COMPUTING SYSTEMS Spike Quality Gate", so it names the group the repository belongs to; only the title changes.
 - The open Dependabot updates are adopted: the development lock moves griffelib to 2.4.1, markdown to 3.11.3, mkdocs-material to 9.8.1, mkdocstrings to 1.0.8, mkdocstrings-python to 2.0.11, ruff to 0.17.6 and types-pyyaml to 6.0.12.20261113; the workflows pin astral-sh/setup-uv at v10.4.0 and github/codeql-action at v4.39.5. The dependency and workflow receipts record what moved, and every pinned digest follows the changed files.
