@@ -20,6 +20,7 @@ SPIKE-QUALITY-GATE — repository foundation
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
 [![REUSE status](https://api.reuse.software/badge/github.com/anulum/spike-quality-gate)](https://api.reuse.software/info/github.com/anulum/spike-quality-gate)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/17644/badge)](https://www.bestpractices.dev/projects/17644)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24989317.svg)](https://doi.org/10.5281/zenodo.24989317)
 
 Spike Quality Gate is being built to evaluate event datasets and closed capture windows against immutable, versioned quality policies. It will retain timestamp, population, exposure, polarity, rate and capture-coverage checks with complete located evidence and explicit unknowns. This checkout contains repository validation tooling and documentation. Full foundation qualification is in progress. There is no installed event-quality package, quality-check runner, public quality command or qualified quality report.
 
@@ -41,7 +42,7 @@ Seven repository controls inspect metadata, source attribution, workflows, depen
 
 Use the exact environment in [Contributing](CONTRIBUTING.md). Named commands are make metadata, make source-provenance, make workflows, make dependencies, make docs, make inventory and make licence. Full CI/preflight belongs in CI or an explicitly admitted pre-push environment. See [Validation](VALIDATION.md).
 
-Read [Architecture](ARCHITECTURE.md), [support](SUPPORT.md), [security reporting](SECURITY.md) and [citation metadata](CITATION.cff). No released quality package, admitted measurement policy, actual dataset or live-capture evaluation, physical health result, DOI or hosted service is claimed.
+Read [Architecture](ARCHITECTURE.md), [support](SUPPORT.md), [security reporting](SECURITY.md) and [citation metadata](CITATION.cff). No released quality package, admitted measurement policy, actual dataset or live-capture evaluation, physical health result or hosted service is claimed.
 
 ## Licence
 
