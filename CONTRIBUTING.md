@@ -18,14 +18,14 @@ Use the isolated project environment and the exact selected interpreter and depe
 
 Keep dataset inputs and evidence fixtures legally redistributable and bounded. Never include private datasets, credentials, native histories or large recordings. Original failed and partial domain observations remain distinguishable from superseded test-run output.
 
-The foundation is still being assembled. Its current development graph is hash-locked for CPython 3.13.16 and installed through uv with hard links from the shared package cache. Use the exact selected interpreter and requirements; do not silently substitute another environment. The available make metadata, make source-provenance, make docs and make licence targets exercise the source-selected descriptor, source attribution, native documentation and source-licence checks respectively. The dependency-alignment command is also available through make dependencies. Documentation inspection follows a selected-configuration check and the real strict build in make docs. The workflow-policy and inventory controls are available through make workflows and make inventory. Full preflight and CI commands include the entire infrastructure test suite and network audits; run them in CI or an explicitly reserved pre-push environment. For focused diagnosis use the named preflight selection, which preserves all omitted checks as not_run and cannot clear overall acceptance. The initial local profile requires main and zero remotes; hosted activation needs a separate lifecycle transition. Complete foundation qualification and domain integration remain in progress. See [validation](VALIDATION.md) and [support](SUPPORT.md).
+The foundation is still being assembled. Its current development graph is hash-locked for CPython 3.13.18 and installed through uv with hard links from the shared package cache. Use the exact selected interpreter and requirements; do not silently substitute another environment. The available make metadata, make source-provenance, make docs and make licence targets exercise the source-selected descriptor, source attribution, native documentation and source-licence checks respectively. The dependency-alignment command is also available through make dependencies. Documentation inspection follows a selected-configuration check and the real strict build in make docs. The workflow-policy and inventory controls are available through make workflows and make inventory. Full preflight and CI commands include the entire infrastructure test suite and network audits; run them in CI or an explicitly reserved pre-push environment. For focused diagnosis use the named preflight selection, which preserves all omitted checks as not_run and cannot clear overall acceptance. The initial local profile requires main and zero remotes; hosted activation needs a separate lifecycle transition. Complete foundation qualification and domain integration remain in progress. See [validation](VALIDATION.md) and [support](SUPPORT.md).
 
 Run make native-tools before hooks and native-tool tests in a fresh checkout. Downloads are selected official Linux x86-64 archives with exact source-bound hashes; the local native file-identity hook verifies installed files and original licences. Native Gitleaks runs through the selected repository cache path. Changed existing native files refuse rather than being silently replaced.
 
 
 ## Development environment
 
-The selected tooling platform is Linux x86-64 with CPython 3.13.16. Begin with the verified uv 0.13.4 tool identified in workflow-provenance.json; these instructions do not install an arbitrary latest tool. Run from this checkout on the intended working filesystem:
+The selected tooling platform is Linux x86-64 with CPython 3.13.18. Begin with the verified uv 0.14.0 tool identified in workflow-provenance.json; these instructions do not install an arbitrary latest tool. Run from this checkout on the intended working filesystem:
 
     mkdir -p .tool-cache/tmp .tool-cache/pre-commit
     export TMPDIR="$PWD/.tool-cache/tmp"
@@ -34,7 +34,7 @@ The selected tooling platform is Linux x86-64 with CPython 3.13.16. Begin with t
     export UV_PYTHON_INSTALL_DIR="$PWD/.tool-cache/python"
     export PRE_COMMIT_HOME="$PWD/.tool-cache/pre-commit"
     export PYTHONDONTWRITEBYTECODE=1
-    uv venv --python 3.13.16 .venv
+    uv venv --python 3.13.18 .venv
     uv pip sync --require-hashes --build-constraints requirements-dev.txt --python .venv/bin/python requirements-dev.txt
     make native-tools
     make dependencies
@@ -45,7 +45,7 @@ Alignment must pass before the installed graph is treated as the selected enviro
 
 The tests also need a real unsupported interpreter to verify refusal. Prepare its separate, hash-locked fixture without changing the supported tooling environment:
 
-    uv venv --python 3.12.14 .tool-cache/python-rejection
+    uv venv --python 3.12.16 .tool-cache/python-rejection
     uv pip sync --require-hashes --python .tool-cache/python-rejection/bin/python requirements-rejection.txt
     export SPIKE_QUALITY_GATE_REJECTION_PYTHON="$PWD/.tool-cache/python-rejection/bin/python"
 

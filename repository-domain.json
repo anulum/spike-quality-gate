@@ -12,10 +12,10 @@
   "qualified_owned_schema_ids": [],
   "repository_name": "SPIKE-QUALITY-GATE",
   "tooling_python": {
-    "actual_version": "3.13.16",
+    "actual_version": "3.13.18",
     "design_baseline": "3.13",
-    "development_lock_sha256": "7f131a3a25c6976134231de350d87325a01f8c7284a5ae702921e88d81ad42a1",
-    "supported_range": ">=3.13.16,<3.14"
+    "development_lock_sha256": "dc4383d2df9e4571492efc9b970c1ef0c04723dab34d969296a2d31152dacca2",
+    "supported_range": ">=3.13.18,<3.14"
   },
   "validation_profile": {
     "id": "gotm.enterprise-repository-tier0.local-scaffold",
