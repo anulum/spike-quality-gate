@@ -1241,8 +1241,8 @@
     {
       "active_dependencies": [],
       "active_extras": [],
-      "installed_metadata_path": "markdown-3.11.4.dist-info/METADATA",
-      "installed_metadata_sha256": "b045e2430151897d6fea4b6eeeac2d804c66b42c29fcfa54e2ee07bde00bd317",
+      "installed_metadata_path": "markdown-3.11.5.dist-info/METADATA",
+      "installed_metadata_sha256": "1a0917c0950d3a2365b347a63ab602138309f3420564e89e3a0880ca6d740c66",
       "licence_classifiers": [],
       "licence_expression": "BSD-3-Clause",
       "licence_label": null,
@@ -1263,14 +1263,14 @@
       "requires_python": ">=3.11",
       "role": "direct",
       "source_artifact": {
-        "bytes": 119551,
-        "filename": "markdown-3.11.4-py3-none-any.whl",
+        "bytes": 123864,
+        "filename": "markdown-3.11.5-py3-none-any.whl",
         "kind": "bdist_wheel",
-        "sha256": "2e30b19cead1968f391206e184ca67dfe6805c2eb8f383fb07b4dc90f8288075",
-        "url": "https://files.pythonhosted.org/packages/61/54/188fcc228c71a4ae33244008af08c2e7b1945b657390f56d82dfbe4059f0/markdown-3.11.4-py3-none-any.whl"
+        "sha256": "4bf779938bcae68e41a4dafe94d1162e15ceb29ef2812d2507642c82bc608151",
+        "url": "https://files.pythonhosted.org/packages/90/c6/a60b9c563fac91489ec9c90b325ae2c375716dc84b84702bfad71c35d85a/markdown-3.11.5-py3-none-any.whl"
       },
-      "source_metadata_observation_sha256": "e7cff842623e41273bbadb18b4568d6dc6606090c1c47f2c3d5ccebf96166370",
-      "version": "3.11.4"
+      "source_metadata_observation_sha256": "9e7a6a9d28692394ab6218734dca8165e8511ca084304ae3efc770fc9315f103",
+      "version": "3.11.5"
     },
     {
       "active_dependencies": [
@@ -1425,7 +1425,7 @@
         {
           "requirement": "markdown>=3.3.6",
           "selected_name": "markdown",
-          "selected_version": "3.11.4"
+          "selected_version": "3.11.5"
         },
         {
           "requirement": "markupsafe>=2.0.1",
@@ -1527,7 +1527,7 @@
         {
           "requirement": "Markdown>=3.3",
           "selected_name": "markdown",
-          "selected_version": "3.11.4"
+          "selected_version": "3.11.5"
         },
         {
           "requirement": "markupsafe>=2.0.1",
@@ -1636,7 +1636,7 @@
         {
           "requirement": "markdown>=3.8.1",
           "selected_name": "markdown",
-          "selected_version": "3.11.4"
+          "selected_version": "3.11.5"
         },
         {
           "requirement": "mkdocs-material-extensions>=1.3",
@@ -1745,7 +1745,7 @@
         {
           "requirement": "Markdown>=3.6",
           "selected_name": "markdown",
-          "selected_version": "3.11.4"
+          "selected_version": "3.11.5"
         },
         {
           "requirement": "MarkupSafe>=1.1",
@@ -2482,7 +2482,7 @@
         {
           "requirement": "markdown>=3.11.0",
           "selected_name": "markdown",
-          "selected_version": "3.11.4"
+          "selected_version": "3.11.5"
         },
         {
           "requirement": "pyyaml",
@@ -3751,8 +3751,8 @@
       "Makefile": "f7eb03ab488a7da3a9ac1a6e7d64f7eeb73c7e853222b1dd425eafce4e345cff",
       "native-tool-provenance.json": "f67e72f329cc7cab151af6230d6916000b231e4c62eb4e2c04593ed30ea5d184",
       "pyproject.toml": "998acc2b9968ed5782593b79711d23e15760ef56c79c194a78c4ba7b027d8f15",
-      "requirements-dev.in": "bde0301aaaeb898915411e037c21e714912b507f5879c302c16dc24163ad4312",
-      "requirements-dev.txt": "dc4383d2df9e4571492efc9b970c1ef0c04723dab34d969296a2d31152dacca2",
+      "requirements-dev.in": "e07fe91ee62356ed57267410c4719241c5ef114ad310c00f455d97cb8e367dd3",
+      "requirements-dev.txt": "2413ebbf884ca55dd73bdd9b56db9c18fe08391d32e2e0e616e4713255c5a92b",
       "requirements-rejection.in": "21a3cb09b11c31232f9d00dd432039b74b35026621c3796eccc5e30b84e0eae4",
       "requirements-rejection.txt": "8c868336f893d0095f4b5aab0d2867c216cd79b6eb2f6c7283f77fa0826b07b7",
       "workflow-provenance.json": "ece7a12c40ad73b52c6d10423d9aa1d3b5abc82783ddb05d9ac4f94511a8a314"
@@ -3856,7 +3856,7 @@
       "identify-2.6.20.dist-info/METADATA": "83427f3660c7851cdb165c22b5b2822dccf65be42cecdd6c1bc76a1809e968c0",
       "cyclonedx_bom-9.0.2.dist-info/METADATA": "d7b8e203f187d6abe6f3c8f965de391be76522b742a512ff6ce26ebf36045f85",
       "fqdn-1.6.0.dist-info/METADATA": "3baa3c9f310023b1ea28d08f35a2179ca4dd624149902d0e0dbdd68dcac58db0",
-      "markdown-3.11.4.dist-info/METADATA": "b045e2430151897d6fea4b6eeeac2d804c66b42c29fcfa54e2ee07bde00bd317",
+      "markdown-3.11.5.dist-info/METADATA": "1a0917c0950d3a2365b347a63ab602138309f3420564e89e3a0880ca6d740c66",
       "mkdocstrings_python-2.0.12.dist-info/METADATA": "89951add7a3b72c3daee4fee8deb316875a8ecbb1a25e50f1c91c090a50ccdb5",
       "pip-26.3.1.dist-info/METADATA": "7cfe8627ed0649dc275e12fcfecd0fa3e8c2f30c80008b5b6f92827bf41115d6",
       "zizmor-1.33.1.dist-info/METADATA": "9349bbb12cafbe40cf642e56d21eb1dee420f817be9e165d952653c0aefea31a",
